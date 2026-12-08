@@ -1115,6 +1115,7 @@
       const idx = e.detail?.index ?? getActiveIndex();
       animateDiscsToStack(true);
       loadAndRenderLyrics(idx);
+      renderRotaryDialTracks();
       updateRotaryDialSelection(idx);
     }
   });
@@ -1127,8 +1128,8 @@
      - Lerp spring physics: it += (Z - it) * 0.16
      - Radial projection: translate(g, A) -> rotate(k) -> translate(R + P, 0)
      -------------------------------------------------------- */
-  const DIAL_KA = 0.22; // Clean, readable angular separation between song titles
-  const DIAL_RADIUS = 160; // Curve closely surrounding the center knob
+  const DIAL_KA = 0.19; // Angular separation preventing vertical bunching at arc ends
+  const DIAL_RADIUS = 210; // Radius around center knob with >=31px vertical gap per item
   const DIAL_F1 = DIAL_RADIUS * DIAL_KA; // Scrub friction dampener
 
   let dialTargetIndex = 0; // Floating target index (Z)
@@ -1213,8 +1214,8 @@
       const k = (idx - dialCurrentIndex) * DIAL_KA;
       const absK = Math.abs(k);
 
-      // Animation Gallery cull range: hide items outside visible arc
-      if (absK > 1.35) {
+      // Cull items before sin(k) compresses vertical spacing near ±90°
+      if (absK > 0.85) {
         item.style.display = 'none';
         return;
       }
@@ -1227,17 +1228,15 @@
         item.classList.remove('is-active');
       }
 
-      // Exact Animation Gallery radial displacement:
-      // text is pushed along circular arc tangent
+      // Radial displacement along circular arc
       const sinK = Math.sin(k);
       const cosK = Math.cos(k);
 
       // Relative to needle at 3 o'clock:
-      // Positive curve displacement around circular hub
-      const x = Math.round(DIAL_RADIUS * (cosK - 1) + 26 * (1 - Math.min(1, Math.abs(idx - dialCurrentIndex))));
+      const x = Math.round(DIAL_RADIUS * (cosK - 1) + 22 * (1 - Math.min(1, Math.abs(idx - dialCurrentIndex))));
       const y = Math.round(DIAL_RADIUS * sinK);
 
-      const opacity = Math.max(0.25, 1 - absK * 0.55);
+      const opacity = Math.max(0.15, 1 - (absK / 0.85) * 0.82);
       item.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       item.style.opacity = isActive ? '1' : opacity.toFixed(2);
     });

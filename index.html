@@ -211,13 +211,22 @@
       transform: rotate(180deg);
     }
 
-    /* Top-Right Add Song Action Button */
-    .nav-add-btn {
+    /* Top-Right Action Container */
+    .nav-actions {
       position: absolute;
       right: 48px;
       top: 50%;
       transform: translateY(-50%);
       pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 2;
+    }
+
+    /* Top-Right Add Song & YT Action Buttons */
+    .nav-add-btn {
+      position: relative;
       display: inline-flex;
       align-items: center;
       gap: 7px;
@@ -234,21 +243,233 @@
       cursor: pointer;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
       transition: all 0.22s cubic-bezier(0.32, 0.72, 0, 1);
-      z-index: 2;
     }
     .nav-add-btn:hover {
       background: #111111;
       color: #ffffff;
-      transform: translateY(-50%) scale(1.04);
+      transform: scale(1.04);
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
     }
     .nav-add-btn svg {
       width: 14px;
       height: 14px;
     }
+    /* Clean Spotlight Music Search Modal */
+    .music-search-dialog {
+      position: relative;
+      width: min(540px, 92vw);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 18px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+      transform: translateY(14px) scale(0.96);
+      opacity: 0;
+      transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+    }
+    .add-song-modal.is-open .music-search-dialog {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    .music-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 18px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    }
+    .music-search-icon {
+      width: 18px;
+      height: 18px;
+      color: rgba(17, 17, 17, 0.45);
+      flex-shrink: 0;
+    }
+    .music-search-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: var(--font-sans);
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: #111111;
+    }
+    .music-search-input::placeholder {
+      color: rgba(17, 17, 17, 0.38);
+    }
+    .music-search-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.05);
+      color: rgba(17, 17, 17, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s ease, color 0.18s ease;
+    }
+    .music-search-close:hover {
+      background: rgba(0, 0, 0, 0.1);
+      color: #111111;
+      transform: scale(1.06);
+    }
+    .music-search-body {
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 8px;
+    }
+    .music-search-hint {
+      padding: 28px 16px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: rgba(17, 17, 17, 0.48);
+    }
+    .music-result-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(6px);
+      animation: musicResultIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .music-result-item:hover {
+      background: rgba(0, 0, 0, 0.055);
+      transform: translateX(2px);
+    }
+    @keyframes musicResultIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .music-result-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: rgba(0, 0, 0, 0.08);
+      flex-shrink: 0;
+    }
+    .music-result-meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .music-result-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #111111;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .music-result-artist {
+      font-size: 0.78rem;
+      color: rgba(17, 17, 17, 0.55);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+    .music-result-duration {
+      font-size: 0.76rem;
+      font-variant-numeric: tabular-nums;
+      color: rgba(17, 17, 17, 0.45);
+      margin-right: 4px;
+    }
+    .music-result-play {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #111111;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.82);
+      transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      flex-shrink: 0;
+    }
+    .music-result-item:hover .music-result-play {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .music-loading-stage {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 20px;
+      gap: 14px;
+      animation: musicResultIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .music-loading-stage.is-active {
+      display: flex;
+    }
+    .music-loading-disc {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #111111, #3a3a3a, #111111, #555555, #111111);
+      position: relative;
+      animation: spin 1.1s linear infinite;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+    .music-loading-disc::after {
+      content: '';
+      position: absolute;
+      inset: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid rgba(0, 0, 0, 0.12);
+    }
+    .music-loading-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 16px;
+    }
+    .music-loading-bars span {
+      width: 3px;
+      background: #111111;
+      border-radius: 2px;
+      animation: eqBar 0.8s ease-in-out infinite alternate;
+    }
+    .music-loading-bars span:nth-child(2) { animation-delay: 0.18s; }
+    .music-loading-bars span:nth-child(3) { animation-delay: 0.36s; }
+    .music-loading-bars span:nth-child(4) { animation-delay: 0.12s; }
+    @keyframes eqBar {
+      from { height: 4px; opacity: 0.4; }
+      to { height: 16px; opacity: 1; }
+    }
+    .music-loading-label {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: rgba(17, 17, 17, 0.72);
+    }
+    .yt-extract-status.is-error {
+      margin: 8px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      background: rgba(220, 38, 38, 0.08);
+      color: #b91c1c;
+      display: block;
+    }
     @media (max-width: 860px) {
-      .nav-add-btn {
+      .nav-actions {
         right: 20px;
+        gap: 6px;
+      }
+      .nav-add-btn {
         padding: 8px 12px;
       }
       .nav-add-btn span {
@@ -859,22 +1080,101 @@
       margin-left: 2px;
     }
 
+    /* Animated Play/Pause SVG transition */
+    .play-pause-icon {
+      position: relative;
+      width: 16px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .play-pause-icon svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease;
+    }
+    .play-pause-icon .icon-play {
+      opacity: 1;
+      transform: scale(1) rotate(0deg) translateX(1px);
+    }
+    .play-pause-icon .icon-pause {
+      opacity: 0;
+      transform: scale(0.45) rotate(-90deg);
+    }
+    .is-playing .play-pause-icon .icon-play {
+      opacity: 0;
+      transform: scale(0.45) rotate(90deg);
+    }
+    .is-playing .play-pause-icon .icon-pause {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
     /* Lyrics Bottom Dock Controls (Replaces Lyrics button in Lyrics Mode) */
     .lyrics-dock-controls {
       display: none;
-      align-items: center;
+      flex-direction: column;
+      align-items: stretch;
       gap: 6px;
       background: rgba(255, 255, 255, 0.92);
       border: 1px solid rgba(0, 0, 0, 0.08);
-      padding: 6px 10px;
-      border-radius: 40px;
+      padding: 10px 14px 8px 14px;
+      border-radius: 22px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+      min-width: 268px;
     }
     .lyrics-dock-controls.is-visible {
       display: flex;
+    }
+    .lyrics-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 4px;
+    }
+    .lyrics-time-label {
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: rgba(17, 17, 17, 0.55);
+      min-width: 30px;
+      user-select: none;
+    }
+    .lyrics-time-label--total {
+      text-align: right;
+    }
+    .lyrics-progress-bar {
+      position: relative;
+      flex: 1;
+      height: 4px;
+      background: rgba(0, 0, 0, 0.12);
+      border-radius: 999px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: height 0.18s ease;
+    }
+    .lyrics-progress-bar:hover {
+      height: 6px;
+    }
+    .lyrics-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: #111111;
+      border-radius: 999px;
+      transition: width 0.12s linear;
+    }
+    .lyrics-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
     }
     .lyrics-ctrl-divider {
       width: 1px;
@@ -895,14 +1195,14 @@
       color: #111;
       cursor: pointer;
       outline: none;
-      transition: background 0.2s cubic-bezier(0.25, 1, 0.5, 1), transform 0.15s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s;
+      transition: background 0.2s cubic-bezier(0.25, 1, 0.5, 1), transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s;
     }
     .lyrics-ctrl-btn:hover {
       background: rgba(0, 0, 0, 0.08);
-      transform: scale(1.05);
+      transform: scale(1.06);
     }
     .lyrics-ctrl-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.92);
     }
     .lyrics-ctrl-btn svg {
       width: 18px;
@@ -920,14 +1220,23 @@
       pointer-events: none;
     }
     .lyrics-ctrl-btn--play {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       background: #111;
       color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
     .lyrics-ctrl-btn--play:hover {
       background: #2a2a2a;
-      transform: scale(1.06);
+      transform: scale(1.08);
+    }
+    .lyrics-ctrl-btn--play.is-playing {
+      animation: aurixPlayPulse 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes aurixPlayPulse {
+      0% { transform: scale(0.88); }
+      60% { transform: scale(1.1); }
+      100% { transform: scale(1); }
     }
     .lyrics-ctrl-btn--play svg {
       width: 16px;
@@ -1858,14 +2167,23 @@
       </ul>
     </div>
 
-    <!-- Top-Right Action: Add Song -->
-    <button class="nav-add-btn" id="nav-add-song-btn" title="Add Song to Collection">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="12" y1="5" x2="12" y2="19"></line>
-        <line x1="5" y1="12" x2="19" y2="12"></line>
-      </svg>
-      <span>Add Song</span>
-    </button>
+    <!-- Top-Right Actions: Search Music & Add Song -->
+    <div class="nav-actions">
+      <button class="nav-add-btn" id="nav-yt-btn" title="Search & Play Music (/)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span>Search</span>
+      </button>
+      <button class="nav-add-btn" id="nav-add-song-btn" title="Add Song to Collection">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>Add Song</span>
+      </button>
+    </div>
 
     <!-- Authentic A24 Dropdown Sheet -->
     <div class="nav-dropdown" id="dropdown-roster" aria-hidden="true">
@@ -1918,9 +2236,14 @@
   <!-- Audio Player Dock -->
   <div class="audio-player-dock">
     <button class="play-trigger" id="audio-play-btn" title="Play Song">
-      <svg id="play-svg" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M8 5v14l11-7z"/>
-      </svg>
+      <span class="play-pause-icon" id="play-svg">
+        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+        </svg>
+      </span>
     </button>
     <div class="player-track-info">
       <div class="player-progress-bar" id="audio-progress-bar">
@@ -1947,46 +2270,54 @@
 
     <!-- Transport Control Panel (seamlessly replaces the lyrics button when lyrics are open) -->
     <div class="lyrics-dock-controls" id="lyrics-controls" aria-label="Lyrics Playback Controls">
-      <button class="lyrics-ctrl-btn" id="lyrics-btn-prev-song" title="Previous Song" aria-label="Previous Song">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
-        </svg>
-      </button>
-      <button class="lyrics-ctrl-btn" id="lyrics-btn-backward" title="Rewind 10s (Left Arrow)" aria-label="Rewind 10 seconds">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.2 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/>
-        </svg>
-        <span class="ctrl-subtext">10s</span>
-      </button>
-      <button class="lyrics-ctrl-btn lyrics-ctrl-btn--play" id="lyrics-btn-play" title="Play/Pause (Space)" aria-label="Play or Pause">
-        <svg id="lyrics-play-svg" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M8 5v14l11-7z"/>
-        </svg>
-      </button>
-      <button class="lyrics-ctrl-btn" id="lyrics-btn-forward" title="Forward 10s (Right Arrow)" aria-label="Forward 10 seconds">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M11.5 8c2.65 0 5.05.99 6.9 2.6L22 7v9h-9l3.62-3.62c-1.39-1.2-3.16-1.88-5.12-1.88-3.54 0-6.55 2.31-7.6 5.5l-2.37-.78C2.92 11.03 6.85 8 11.5 8z"/>
-        </svg>
-        <span class="ctrl-subtext">10s</span>
-      </button>
-      <button class="lyrics-ctrl-btn" id="lyrics-btn-next-song" title="Next Song" aria-label="Next Song">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
-        </svg>
-      </button>
-      <button class="lyrics-ctrl-btn lyrics-ctrl-btn--dial-toggle" id="lyrics-btn-dial-toggle" title="Select Song with Rotary Dial (D)" aria-label="Toggle Rotary Dial Song Selector">
-        <!-- 8-point rotary gear star icon -->
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2c.4 0 .7.6.8 1.1l.4 2.2c.4.1.8.3 1.2.6l1.9-1.2c.4-.3.9-.1 1.2.2l1.4 1.4c.3.3.4.8.2 1.2l-1.2 1.9c.3.4.5.8.6 1.2l2.2.4c.5.1 1.1.4 1.1.8v2c0 .4-.6.7-1.1.8l-2.2.4c-.1.4-.3.8-.6 1.2l1.2 1.9c.2.4.1.9-.2 1.2l-1.4 1.4c-.3.3-.8.4-1.2.2l-1.9-1.2c-.4.3-.8.5-1.2.6l-.4 2.2c-.1.5-.4 1.1-.8 1.1h-2c-.4 0-.7-.6-.8-1.1l-.4-2.2c-.4-.1-.8-.3-1.2-.6l-1.9 1.2c-.4.3-.9.1-1.2-.2l-1.4-1.4c-.3-.3-.4-.8-.2-1.2l1.2-1.9c-.3-.4-.5-.8-.6-1.2l-2.2-.4c-.5-.1-1.1-.4-1.1-.8v-2c0-.4.6-.7 1.1-.8l2.2-.4c.1-.4.3-.8.6-1.2l-1.2-1.9c-.2-.4-.1-.9.2-1.2l1.4-1.4c.3-.3.8-.4 1.2-.2l1.9 1.2c.4-.3.8-.5 1.2-.6l.4-2.2c.1-.5.4-1.1.8-1.1h2zm0 6a4 4 0 100 8 4 4 0 000-8z"/>
-        </svg>
-      </button>
-      <div class="lyrics-ctrl-divider"></div>
-      <button class="lyrics-ctrl-btn lyrics-ctrl-btn--close" id="lyrics-btn-close" title="Exit Lyrics Mode (L)" aria-label="Exit Lyrics Mode">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
+      <div class="lyrics-progress-row">
+        <span class="lyrics-time-label" id="lyrics-time-current">0:00</span>
+        <div class="lyrics-progress-bar" id="lyrics-progress-bar" title="Seek Song">
+          <div class="lyrics-progress-fill" id="lyrics-progress-fill"></div>
+        </div>
+        <span class="lyrics-time-label lyrics-time-label--total" id="lyrics-time-total">0:00</span>
+      </div>
+      <div class="lyrics-controls-row">
+        <button class="lyrics-ctrl-btn" id="lyrics-btn-prev-song" title="Previous Song" aria-label="Previous Song">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+          </svg>
+        </button>
+        <button class="lyrics-ctrl-btn" id="lyrics-btn-backward" title="Rewind 10s (Left Arrow)" aria-label="Rewind 10 seconds">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.2 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/>
+          </svg>
+          <span class="ctrl-subtext">10s</span>
+        </button>
+        <button class="lyrics-ctrl-btn lyrics-ctrl-btn--play" id="lyrics-btn-play" title="Play/Pause (Space)" aria-label="Play or Pause">
+          <span class="play-pause-icon" id="lyrics-play-svg">
+            <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+          </span>
+        </button>
+        <button class="lyrics-ctrl-btn" id="lyrics-btn-forward" title="Forward 10s (Right Arrow)" aria-label="Forward 10 seconds">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M11.5 8c2.65 0 5.05.99 6.9 2.6L22 7v9h-9l3.62-3.62c-1.39-1.2-3.16-1.88-5.12-1.88-3.54 0-6.55 2.31-7.6 5.5l-2.37-.78C2.92 11.03 6.85 8 11.5 8z"/>
+          </svg>
+          <span class="ctrl-subtext">10s</span>
+        </button>
+        <button class="lyrics-ctrl-btn" id="lyrics-btn-next-song" title="Next Song" aria-label="Next Song">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+          </svg>
+        </button>
+        <div class="lyrics-ctrl-divider"></div>
+        <button class="lyrics-ctrl-btn lyrics-ctrl-btn--close" id="lyrics-btn-close" title="Exit Lyrics Mode (L)" aria-label="Exit Lyrics Mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -2154,6 +2485,37 @@
     </div>
   </div>
 
+  <!-- Spotlight Music Search Modal -->
+  <div class="add-song-modal" id="yt-extract-modal" role="dialog" aria-modal="true" aria-label="Search Music" aria-hidden="true">
+    <div class="add-song-modal__overlay" id="yt-extract-overlay"></div>
+    <div class="music-search-dialog">
+      <form id="yt-extract-form" class="music-search-bar">
+        <svg class="music-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="yt-query-input" class="music-search-input" placeholder="Search any song or artist..." autocomplete="off">
+        <button type="button" class="music-search-close" id="yt-extract-close" aria-label="Close search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </form>
+      <div class="music-search-body" id="music-search-body">
+        <div id="music-search-results">
+          <div class="music-search-hint">Type a song or artist name to search &amp; play</div>
+        </div>
+        <div class="music-loading-stage" id="music-loading-stage">
+          <div class="music-loading-disc"></div>
+          <div class="music-loading-bars"><span></span><span></span><span></span><span></span></div>
+          <div class="music-loading-label" id="music-loading-label">Preparing track...</div>
+        </div>
+        <div id="yt-extract-status" class="yt-extract-status" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Modular AuriX Audio & 3D WebGL Engine -->
   <script src="./js/anime.min.js"></script>
   <script src="./js/state.js?v=8"></script>
@@ -2167,6 +2529,7 @@
   <script src="./js/carousel.js?v=8"></script>
   <script src="./js/interactions.js?v=8"></script>
   <script src="./js/add-song.js?v=8"></script>
+  <script src="./js/yt-session.js?v=1"></script>
   <script src="./js/main.js?v=8"></script>
 </body>
 </html>
