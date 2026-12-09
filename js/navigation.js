@@ -86,6 +86,41 @@ function renderDropdownItems() {
   updateScrollFade();
 }
 
+// Mobile hamburger menu drawer controller
+(function initMobileMenu() {
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  if (!menuBtn || !drawer) return;
+
+  const closeMenu = () => {
+    drawer.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  };
+
+  menuBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const isOpen = drawer.classList.toggle('is-open');
+    drawer.setAttribute('aria-hidden', String(!isOpen));
+    menuBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!drawer.contains(e.target) && !menuBtn.contains(e.target)) {
+      closeMenu();
+    }
+  });
+
+  const mSongs = document.getElementById('mobile-nav-songs');
+  const mArtists = document.getElementById('mobile-nav-artists');
+  const mIndex = document.getElementById('mobile-nav-index');
+
+  if (mSongs && navSongsBtn) mSongs.addEventListener('click', () => { navSongsBtn.click(); closeMenu(); });
+  if (mArtists && navArtistsBtn) mArtists.addEventListener('click', () => { navArtistsBtn.click(); closeMenu(); });
+  if (mIndex && dropdownToggle) mIndex.addEventListener('click', (e) => { e.stopPropagation(); closeMenu(); dropdownToggle.click(); });
+})();
+
 function updateDropdownActiveState(idx) {
   if (!dropdownItemsContainer) return;
   const allLinks = dropdownItemsContainer.querySelectorAll('.nav-dropdown__link');

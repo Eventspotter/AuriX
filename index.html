@@ -1322,7 +1322,77 @@
       color: rgba(255, 255, 255, 0.65);
     }
 
+    /* Mobile Menu Button & Drawer */
+    .mobile-menu-btn {
+      display: none;
+    }
+    .mobile-nav-drawer {
+      display: none;
+    }
     @media (max-width: 768px) {
+      .nav-container {
+        left: 20px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        color: #111111;
+        cursor: pointer;
+      }
+      .mobile-nav-drawer {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        position: fixed;
+        top: 64px;
+        right: 16px;
+        width: 170px;
+        padding: 8px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+        z-index: 95;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px) scale(0.96);
+        transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.22s;
+      }
+      .mobile-nav-drawer.is-open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+      }
+      .mobile-nav-item {
+        width: 100%;
+        text-align: left;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: none;
+        background: transparent;
+        font-family: var(--font-sans);
+        font-size: 0.92rem;
+        font-weight: 500;
+        color: #111111;
+        cursor: pointer;
+      }
+      .mobile-nav-item:active {
+        background: rgba(0, 0, 0, 0.06);
+      }
+    }
       .turntable-arm-base {
         width: 46px;
         height: 46px;
@@ -1860,14 +1930,84 @@
       opacity: 0.7;
     }
 
+    /* Mobile Menu Button & Drawer */
+    .mobile-menu-btn {
+      display: none;
+    }
+    .mobile-nav-drawer {
+      display: none;
+    }
     @media (max-width: 768px) {
-      .lyrics-view {
-        right: 20px;
+      .nav-container {
         left: 20px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        color: #111111;
+        cursor: pointer;
+      }
+      .mobile-nav-drawer {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        position: fixed;
+        top: 64px;
+        right: 16px;
+        width: 170px;
+        padding: 8px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+        z-index: 95;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px) scale(0.96);
+        transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.22s;
+      }
+      .mobile-nav-drawer.is-open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+      }
+      .mobile-nav-item {
+        width: 100%;
+        text-align: left;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: none;
+        background: transparent;
+        font-family: var(--font-sans);
+        font-size: 0.92rem;
+        font-weight: 500;
+        color: #111111;
+        cursor: pointer;
+      }
+      .mobile-nav-item:active {
+        background: rgba(0, 0, 0, 0.06);
+      }
+    }
+      .lyrics-view {
+        right: 16px;
+        left: 16px;
         width: auto;
-        top: 80px;
-        bottom: 110px;
-        padding: 20px;
+        top: 49%;
+        bottom: 106px;
+        padding: 8px 6px;
       }
       .lyrics-scroller-viewport {
         margin-left: -16px;
@@ -2114,7 +2254,77 @@
       }
     }
 
+    /* Mobile Menu Button & Drawer */
+    .mobile-menu-btn {
+      display: none;
+    }
+    .mobile-nav-drawer {
+      display: none;
+    }
     @media (max-width: 768px) {
+      .nav-container {
+        left: 20px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        color: #111111;
+        cursor: pointer;
+      }
+      .mobile-nav-drawer {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        position: fixed;
+        top: 64px;
+        right: 16px;
+        width: 170px;
+        padding: 8px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+        z-index: 95;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px) scale(0.96);
+        transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.22s;
+      }
+      .mobile-nav-drawer.is-open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+      }
+      .mobile-nav-item {
+        width: 100%;
+        text-align: left;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: none;
+        background: transparent;
+        font-family: var(--font-sans);
+        font-size: 0.92rem;
+        font-weight: 500;
+        color: #111111;
+        cursor: pointer;
+      }
+      .mobile-nav-item:active {
+        background: rgba(0, 0, 0, 0.06);
+      }
+    }
       .lyrics-rotary-dial {
         display: none !important;
       }
@@ -2575,6 +2785,20 @@
         </svg>
         <span>Add Song</span>
       </button>
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open Menu" aria-expanded="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
+      <button class="mobile-nav-item" id="mobile-nav-songs">Songs</button>
+      <button class="mobile-nav-item" id="mobile-nav-artists">Artists</button>
+      <button class="mobile-nav-item" id="mobile-nav-index">Index ▾</button>
     </div>
 
     <!-- Authentic A24 Dropdown Sheet -->

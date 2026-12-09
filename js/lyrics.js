@@ -659,14 +659,14 @@
   window.getStackDiscScale = getStackDiscScale;
 
   function getOrigGalleryY() {
-    if (window.innerWidth < 768) return 0.08;
+    if (window.innerWidth < 768) return -0.18;
     if (window.innerWidth < 1024) return 0.06;
     return 0.04;
   }
   window.getOrigGalleryY = getOrigGalleryY;
 
   function getOrigGalleryScale() {
-    if (window.innerWidth < 768) return 0.85;
+    if (window.innerWidth < 768) return 0.72;
     if (window.innerWidth < 1024) return 0.96;
     return 1.08;
   }
