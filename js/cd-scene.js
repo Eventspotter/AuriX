@@ -10,7 +10,7 @@ camera.lookAt(0, 0, 0);
 
 const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
 renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.86;
 if (container) {
@@ -25,7 +25,7 @@ function valueNoise(x, y) {
 
 // Procedural CD Surface Maps (Micro-grooves, ink grain, gloss variations)
 function createCDMaps() {
-  const size = 512;
+  const size = 256;
   const center = size / 2;
 
   // 1. Front Normal Map (optical micro-grooves & printing texture)

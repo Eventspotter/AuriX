@@ -38,15 +38,22 @@ function handleResize() {
 window.addEventListener('resize', handleResize);
 handleResize();
 
+let lastRaycastX = -9999;
+let lastRaycastY = -9999;
+
 // Main Animation Render Loop
 function animate() {
   requestAnimationFrame(animate);
 
-  // Continuously evaluate 3D hover raycasting so that when scrolling the wheel,
-  // the newly arriving active CD is immediately detected under the cursor and triggers scribble
-  if (typeof isPointerOverCanvas !== 'undefined' && isPointerOverCanvas && !isDragging) {
-    if (typeof updateHoverAndRaycast === 'function') {
-      updateHoverAndRaycast(lastPointerX, lastPointerY);
+  // Only raycast in Carousel Mode when pointer moved or carousel is actively tweening
+  if (!window.isLyricsMode && typeof isPointerOverCanvas !== 'undefined' && isPointerOverCanvas && !isDragging) {
+    const isTweening = (typeof carouselTween !== 'undefined' && carouselTween && carouselTween.isActive());
+    if (isTweening || lastPointerX !== lastRaycastX || lastPointerY !== lastRaycastY) {
+      lastRaycastX = lastPointerX;
+      lastRaycastY = lastPointerY;
+      if (typeof updateHoverAndRaycast === 'function') {
+        updateHoverAndRaycast(lastPointerX, lastPointerY);
+      }
     }
   }
 

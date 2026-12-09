@@ -342,7 +342,11 @@ class RangeHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.send_header("Content-Length", str(total_size))
             self.send_header("Accept-Ranges", "bytes")
             self.send_header("Last-Modified", self.date_time_string(fs.st_mtime))
-            self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+            ext = os.path.splitext(path)[1].lower()
+            if ext in ('.png', '.jpg', '.jpeg', '.webp', '.woff2', '.avif', '.svg', '.mp3', '.m4a'):
+                self.send_header("Cache-Control", "public, max-age=3600")
+            else:
+                self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
             self.end_headers()
             return f
 
