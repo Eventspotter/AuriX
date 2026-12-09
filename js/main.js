@@ -58,11 +58,18 @@ function animate() {
   }
 
   // Smooth spring interpolation for subtle 3D hover tilt across discs
+  let isTiltSettling = false;
   discMeshes.forEach((mesh) => {
     const ud = mesh.userData;
-    ud.hover += (ud.targetHover - ud.hover) * 0.12;
-    ud.tiltX += (ud.targetTiltX - ud.tiltX) * 0.12;
-    ud.tiltY += (ud.targetTiltY - ud.tiltY) * 0.12;
+    const dh = ud.targetHover - ud.hover;
+    const dx = ud.targetTiltX - ud.tiltX;
+    const dy = ud.targetTiltY - ud.tiltY;
+    if (Math.abs(dh) > 0.0004 || Math.abs(dx) > 0.0004 || Math.abs(dy) > 0.0004) {
+      isTiltSettling = true;
+      ud.hover += dh * 0.12;
+      ud.tiltX += dx * 0.12;
+      ud.tiltY += dy * 0.12;
+    }
 
     if (typeof gsap === 'undefined' || !gsap.isTweening(mesh.rotation)) {
       mesh.rotation.x = (ud.baseRotX || 0) + ud.tiltX;
@@ -109,7 +116,12 @@ function animate() {
     });
   }
 
-  if (renderer && scene && camera) {
+  const isTurntableSpinning = Boolean(window.isLyricsMode && Math.abs(window.turntableSpinSpeed || 0) > 0.0001);
+  const isTweenActive = (typeof gsap !== 'undefined' && gsap.globalTimeline.getChildren(false, true, false).length > 0);
+  const isScribbleVisible = Boolean(window.scribbleGroup && window.scribbleGroup.visible);
+  const isCarouselActive = Boolean((typeof isDragging !== 'undefined' && isDragging) || (typeof carouselTween !== 'undefined' && carouselTween && carouselTween.isActive()));
+
+  if (renderer && scene && camera && (isTiltSettling || isTurntableSpinning || isTweenActive || isScribbleVisible || isCarouselActive)) {
     renderer.render(scene, camera);
   }
 }
