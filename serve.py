@@ -58,9 +58,12 @@ def _extract_year(info):
     return ''
 
 
-def _fetch_lrclib_lyrics(title, artist):
+def _fetch_lrclib_lyrics(title, artist, duration=None):
     try:
-        params = urllib.parse.urlencode({'track_name': title, 'artist_name': artist})
+        q = {'track_name': title, 'artist_name': artist}
+        if duration and isinstance(duration, (int, float)) and duration > 0:
+            q['duration'] = int(round(duration))
+        params = urllib.parse.urlencode(q)
         req = urllib.request.Request(
             f'https://lrclib.net/api/get?{params}',
             headers={'User-Agent': 'AuriX/1.0'}
@@ -86,9 +89,11 @@ def _fetch_lrclib_lyrics(title, artist):
             if resp.status == 200:
                 items = json.loads(resp.read().decode('utf-8'))
                 if isinstance(items, list):
-                    for item in items:
-                        if item.get('syncedLyrics'):
-                            return item['syncedLyrics']
+                    synced_items = [it for it in items if it.get('syncedLyrics')]
+                    if synced_items:
+                        if duration and isinstance(duration, (int, float)) and duration > 0:
+                            synced_items.sort(key=lambda it: abs((it.get('duration') or duration) - duration))
+                        return synced_items[0]['syncedLyrics']
                     for item in items:
                         if item.get('plainLyrics'):
                             lines = [ln.strip() for ln in item['plainLyrics'].splitlines() if ln.strip()]
@@ -234,7 +239,7 @@ def extract_yt_session_track(query):
         except Exception:
             art_url = ''
 
-    synced_lyrics = _fetch_lrclib_lyrics(title, artist)
+    synced_lyrics = _fetch_lrclib_lyrics(title, artist, info.get('duration'))
 
     return {
         'id': f'yt-{track_id}',

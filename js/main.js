@@ -68,12 +68,39 @@ function animate() {
     updateScribbleAnimation(performance.now());
   }
 
-  // Maintain authentic A24 disc orientation without off-axis drift
-  discMeshes.forEach(mesh => {
-    if (mesh.userData?.spinGroup && mesh.userData.spinGroup.rotation.z !== 0) {
-      mesh.userData.spinGroup.rotation.z = 0;
+  // Turntable motor spin physics in Lyrics Mode; restore crisp 0° alignment in Carousel Mode
+  if (window.isLyricsMode) {
+    const audioEl = document.getElementById('real-audio-player');
+    const rate = (audioEl && audioEl.playbackRate) ? audioEl.playbackRate : 1;
+    const isSpinning = Boolean(typeof isAudioPlaying !== 'undefined' && isAudioPlaying && !window.isTurntableArmLifted);
+    const targetSpeed = isSpinning ? (window.turntableBaseRPM || 0.018) * rate : 0;
+    window.turntableSpinSpeed = (window.turntableSpinSpeed || 0) + (targetSpeed - (window.turntableSpinSpeed || 0)) * 0.06;
+
+    const curIdx = (typeof activeIndex !== 'undefined') ? activeIndex : 0;
+    const activeMesh = discMeshes[curIdx];
+    if (activeMesh && activeMesh.userData?.spinGroup && Math.abs(window.turntableSpinSpeed) > 0.0001) {
+      activeMesh.userData.spinGroup.rotation.z -= window.turntableSpinSpeed;
     }
-  });
+
+    const platterRing = document.getElementById('turntable-platter-ring');
+    if (platterRing && Math.abs(window.turntableSpinSpeed) > 0.0001) {
+      window.turntablePlatterAngle = ((window.turntablePlatterAngle || 0) + (window.turntableSpinSpeed * (180 / Math.PI))) % 360;
+      platterRing.style.transform = `rotate(${window.turntablePlatterAngle.toFixed(2)}deg)`;
+    }
+  } else {
+    window.turntableSpinSpeed = 0;
+    discMeshes.forEach(mesh => {
+      if (mesh.userData?.spinGroup && Math.abs(mesh.userData.spinGroup.rotation.z) > 0.0005) {
+        // Normalize angle to [-PI, PI] and smoothly ease back to 0°
+        let rot = mesh.userData.spinGroup.rotation.z % (Math.PI * 2);
+        if (rot > Math.PI) rot -= Math.PI * 2;
+        if (rot < -Math.PI) rot += Math.PI * 2;
+        mesh.userData.spinGroup.rotation.z = rot * 0.85;
+      } else if (mesh.userData?.spinGroup && mesh.userData.spinGroup.rotation.z !== 0) {
+        mesh.userData.spinGroup.rotation.z = 0;
+      }
+    });
+  }
 
   if (renderer && scene && camera) {
     renderer.render(scene, camera);

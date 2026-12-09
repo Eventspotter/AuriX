@@ -540,9 +540,9 @@
         delay: animDuration * 0.68
       });
       gsap.to(nextMesh.scale, {
-        x: 1.0,
-        y: 1.0,
-        z: 1.0,
+        x: 0.62,
+        y: 0.62,
+        z: 0.62,
         duration: animDuration,
         ease: "power3.out",
         delay: animDuration * 0.68
@@ -635,12 +635,15 @@
     const aspect = (window.innerWidth && window.innerHeight) ? (window.innerWidth / window.innerHeight) : 1.77;
     const halfWidth = 1.601 * aspect;
     if (window.innerWidth < 768) {
-      return -(halfWidth * 0.32);
+      return -(halfWidth * 0.36);
     }
-    if (window.innerWidth < 1024) {
-      return -(halfWidth * 0.35);
+    if (window.innerWidth < 1200) {
+      return -(halfWidth * 0.48);
     }
-    return -(halfWidth * 0.38);
+    if (window.innerWidth < 1500) {
+      return -(halfWidth * 0.45);
+    }
+    return -(halfWidth * 0.42);
   }
   window.getStackGalleryX = getStackGalleryX;
 
@@ -685,22 +688,22 @@
         x: targetGalleryX,
         y: origY,
         z: 0,
-        duration: 0.85,
-        ease: "power3.out"
+        duration: 0.9,
+        ease: "power3.inOut"
       });
       gsap.to(gallery.scale, {
         x: origScale,
         y: origScale,
         z: origScale,
-        duration: 0.85,
-        ease: "power3.out"
+        duration: 0.9,
+        ease: "power3.inOut"
       });
       gsap.to(gallery.rotation, {
         x: 0,
         y: 0,
         z: 0,
-        duration: 0.85,
-        ease: "power3.out"
+        duration: 0.9,
+        ease: "power3.inOut"
       });
     } else {
       gallery.position.set(targetGalleryX, origY, 0);
@@ -713,13 +716,12 @@
       const ud = mesh.userData;
 
       if (i === activeIdx) {
-        // Active Disc sits flat on TOP of the stack, completely visible, no skew
+        // Active Disc slips smoothly into the turntable platter seat
         mesh.visible = true;
         const targetX = 0;
         const targetY = 0;
         const targetZ = 0.5;
-        const targetRotZ = 0;
-        const targetScale = 1.0;
+        const targetScale = 0.62;
 
         ud.baseRotX = 0;
         ud.baseRotY = 0;
@@ -735,35 +737,48 @@
           gsap.killTweensOf(mesh.rotation);
           gsap.killTweensOf(mesh.scale);
 
+          // Lift tonearm while CD seamlessly glides from carousel into the turntable platter
+          window.isTurntableArmLifted = true;
+          if (typeof window.setTurntablePlayState === 'function') {
+            window.setTurntablePlayState(false);
+          }
+
           gsap.to(mesh.position, {
             x: targetX,
             y: targetY,
             z: targetZ,
-            duration: 0.85,
-            ease: "power3.out"
+            duration: 0.9,
+            ease: "power3.inOut",
+            onComplete: () => {
+              window.isTurntableArmLifted = false;
+              const audioEl = document.getElementById('real-audio-player');
+              if (typeof window.setTurntablePlayState === 'function') {
+                window.setTurntablePlayState(Boolean(audioEl && !audioEl.paused));
+              }
+            }
           });
           gsap.to(mesh.rotation, {
             x: 0,
             y: 0,
             z: 0,
-            duration: 0.85,
-            ease: "power3.out"
+            duration: 0.9,
+            ease: "power3.inOut"
           });
           gsap.to(mesh.scale, {
             x: targetScale,
             y: targetScale,
             z: targetScale,
-            duration: 0.85,
-            ease: "power3.out"
+            duration: 0.9,
+            ease: "power3.inOut"
           });
         } else {
+          window.isTurntableArmLifted = false;
           mesh.position.set(targetX, targetY, targetZ);
           mesh.rotation.set(0, 0, 0);
           mesh.scale.set(targetScale, targetScale, targetScale);
         }
       } else {
-        // Inactive discs are tucked flat behind active disc with ZERO skew
-        // and hidden immediately so ONLY the playing disc is visible on the top
+        // Hide all inactive CDs immediately so ONLY ONE CD is ever in frame during Lyrics Mode
         mesh.visible = false;
         const k = (i - activeIdx + N) % N;
         const targetZ = 0.5 - (k * 0.02);
@@ -772,7 +787,7 @@
         ud.baseRotY = 0;
         ud.baseRotZ = 0;
         ud.basePosZ = targetZ;
-        ud.baseScale = 1.0;
+        ud.baseScale = 0.62;
         ud.targetHover = 0;
         ud.targetTiltX = 0;
         ud.targetTiltY = 0;
@@ -784,7 +799,7 @@
         }
         mesh.position.set(0, 0, targetZ);
         mesh.rotation.set(0, 0, 0);
-        mesh.scale.set(1.0, 1.0, 1.0);
+        mesh.scale.set(0.62, 0.62, 0.62);
       }
     });
 
@@ -945,8 +960,11 @@
     const reviews = document.querySelector('.reviews-container');
 
     if (isLyricsMode) {
-      // 1. Enter Lyrics Mode: animate discs to stack & start 60FPS fluid sync loop
+      // 1. Enter Lyrics Mode: show turntable deck, slip disc into platter & start 60FPS fluid sync loop
       startLyricsLoop();
+      if (typeof window.showTurntableDeck === 'function') {
+        window.showTurntableDeck(true);
+      }
       animateDiscsToStack(true);
 
       // Smooth slide from left player dock across to right lyrics dock, converting into control menu
@@ -1032,8 +1050,11 @@
       // 4. Load lyrics for currently active song
       loadAndRenderLyrics(getActiveIndex());
     } else {
-      // 1. Exit Lyrics Mode: stop loop & restore horizontal ribbon arc
+      // 1. Exit Lyrics Mode: stop loop, hide turntable deck & restore horizontal ribbon arc
       stopLyricsLoop();
+      if (typeof window.showTurntableDeck === 'function') {
+        window.showTurntableDeck(false);
+      }
       animateDiscsToCarousel(true);
       closeRotaryDial();
 

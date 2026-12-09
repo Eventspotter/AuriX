@@ -130,10 +130,9 @@ function updateScribbleAnimation(now) {
   const isDue = (now - lastScribbleTime) >= frameInterval;
 
   // Authentic A24 scribble outline display:
-  // 1. In lyrics mode: active disc ALWAYS displays the animated scribble outline
-  // 2. In carousel mode: only the currently active CD displays scribble when hovered
+  // Disabled in Lyrics Mode so the SL-1200MK2 turntable platter rim stays crisp.
   const inLyrics = !!window.isLyricsMode;
-  const isTargetActive = inLyrics || (hoveredDiscIndex !== -1 && hoveredDiscIndex === activeIndex);
+  const isTargetActive = !inLyrics && (hoveredDiscIndex !== -1 && hoveredDiscIndex === activeIndex);
 
   // Is scene / carousel currently in motion? (dragging or tweening or offset gliding)
   const isMoving = inLyrics

@@ -183,6 +183,9 @@ function setPlayState(playing) {
   if (playBtn) playBtn.classList.toggle('is-playing', playing);
   const lyricsPlayBtn = document.getElementById('lyrics-btn-play');
   if (lyricsPlayBtn) lyricsPlayBtn.classList.toggle('is-playing', playing);
+  if (typeof window.setTurntablePlayState === 'function') {
+    window.setTurntablePlayState(playing);
+  }
   if ('mediaSession' in navigator) {
     navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
     updateMediaSessionPositionState();

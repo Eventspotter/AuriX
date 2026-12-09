@@ -1016,6 +1016,320 @@
     }
 
     /* ========================================================
+       SL-1200MK2 TURNTABLE DECK (Lyrics Mode)
+       3-Layer Stack: Deck Plinth (z:5) < 3D CD (z:10) < Tonearm (z:15) < Controls (z:16)
+       ======================================================== */
+    .turntable-deck {
+      position: absolute;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-66%, -50%) scale(0.95);
+      transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      border-radius: 16px;
+      background: linear-gradient(145deg, #272a30 0%, #17191d 55%, #111216 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 32px 72px rgba(0, 0, 0, 0.45),
+        0 8px 20px rgba(0, 0, 0, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22),
+        inset 0 -3px 10px rgba(0, 0, 0, 0.7);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .turntable-deck.is-visible {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    /* Brushed aluminum grain sheen */
+    .turntable-deck::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.015) 0px,
+        rgba(255, 255, 255, 0.015) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+    }
+    .turntable-badge {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      font-family: var(--font-sans);
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.48);
+    }
+    .turntable-badge span {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Recessed Platter Well & Stroboscope Rim */
+    .turntable-platter-well {
+      position: absolute;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, #0b0c0e 60%, #1b1d22 100%);
+      box-shadow:
+        inset 0 6px 18px rgba(0, 0, 0, 0.9),
+        0 1px 1px rgba(255, 255, 255, 0.12);
+    }
+    .turntable-platter-ring {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        rgba(220, 225, 232, 0.55) 0deg 2deg,
+        transparent 2deg 6deg
+      );
+      -webkit-mask-image: radial-gradient(circle, transparent 92%, black 93%, black 98%, transparent 99%);
+      mask-image: radial-gradient(circle, transparent 92%, black 93%, black 98%, transparent 99%);
+      will-change: transform;
+      opacity: 0.72;
+    }
+
+    /* Red Strobe Illuminator */
+    .turntable-strobe-tower {
+      position: absolute;
+      bottom: 16%;
+      left: 14px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #1a1b20;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .turntable-strobe-led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4a1212;
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .turntable-deck.is-spinning .turntable-strobe-led {
+      background: #ff3b30;
+      box-shadow: 0 0 10px #ff3b30, 0 0 22px rgba(255, 59, 48, 0.75);
+    }
+
+    /* Tonearm Overlay (z:15 above 3D CD) */
+    .turntable-tonearm-layer,
+    .turntable-controls-layer {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-66%, -50%) scale(0.95);
+      transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .turntable-tonearm-layer { z-index: 15; }
+    .turntable-controls-layer { z-index: 16; }
+
+    .turntable-tonearm-layer.is-visible,
+    .turntable-controls-layer.is-visible {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .turntable-arm-base {
+      position: absolute;
+      top: 12%;
+      right: 11%;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #343740, #121318);
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65), inset 0 1px 2px rgba(255, 255, 255, 0.2);
+    }
+    .turntable-arm-pivot {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #22252b, #0e1013);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transform-origin: center center;
+      transform: rotate(0deg);
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .turntable-tonearm-layer.is-engaged .turntable-arm-pivot {
+      transform: rotate(28deg);
+    }
+    .turntable-arm-svg {
+      position: absolute;
+      top: -42px;
+      left: -26px;
+      width: 110px;
+      height: 290px;
+      overflow: visible;
+      filter: drop-shadow(4px 10px 10px rgba(0, 0, 0, 0.6));
+      pointer-events: none;
+    }
+
+    /* Interactive Hardware Controls Layer (z:16) */
+    .turntable-hw-group {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      pointer-events: auto;
+    }
+    .tt-start-stop-btn {
+      padding: 8px 12px;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #3c4049 0%, #23262c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      color: #f0f2f5;
+      font-family: var(--font-sans);
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.2s ease;
+    }
+    .tt-start-stop-btn:hover {
+      background: linear-gradient(180deg, #4a4f5a 0%, #2b2f37 100%);
+    }
+    .tt-start-stop-btn:active {
+      transform: translateY(1px) scale(0.97);
+    }
+    .tt-start-stop-btn.is-on {
+      border-color: rgba(52, 211, 153, 0.65);
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.25), 0 4px 10px rgba(0, 0, 0, 0.55);
+    }
+    .tt-rpm-btn {
+      padding: 5px 7px;
+      border-radius: 4px;
+      background: #1b1d22;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.5);
+      font-family: var(--font-sans);
+      font-size: 0.55rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .tt-rpm-led {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #2c2f36;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .tt-rpm-btn.is-active {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .tt-rpm-btn.is-active .tt-rpm-led {
+      background: #34d399;
+      box-shadow: 0 0 6px #34d399;
+    }
+
+    /* Pitch Fader (±8%) on Right Edge */
+    .tt-pitch-wrap {
+      position: absolute;
+      bottom: 18px;
+      right: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      pointer-events: auto;
+    }
+    .tt-pitch-label {
+      font-family: var(--font-sans);
+      font-size: 0.5rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.5);
+      text-transform: uppercase;
+    }
+    .tt-pitch-track {
+      position: relative;
+      width: 26px;
+      height: 112px;
+      border-radius: 6px;
+      background: #0d0e11;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: ns-resize;
+    }
+    .tt-pitch-slot {
+      width: 3px;
+      height: 88px;
+      background: #040506;
+      border-radius: 2px;
+    }
+    .tt-pitch-center-mark {
+      position: absolute;
+      left: 3px;
+      right: 3px;
+      top: 50%;
+      height: 1px;
+      background: rgba(52, 211, 153, 0.55);
+      pointer-events: none;
+    }
+    .tt-pitch-thumb {
+      position: absolute;
+      left: 3px;
+      right: 3px;
+      height: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-radius: 3px;
+      background: linear-gradient(180deg, #525763 0%, #2e3139 50%, #434752 100%);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+      pointer-events: none;
+    }
+    .tt-pitch-thumb::after {
+      content: '';
+      position: absolute;
+      left: 3px;
+      right: 3px;
+      top: 50%;
+      height: 1.5px;
+      background: #ffffff;
+      transform: translateY(-50%);
+    }
+    .tt-pitch-val {
+      font-family: var(--font-sans);
+      font-size: 0.52rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    @media (max-width: 768px) {
+      .turntable-deck,
+      .turntable-tonearm-layer,
+      .turntable-controls-layer {
+        display: none !important;
+      }
+    }
+
+    /* ========================================================
        APPLE MUSIC & BETTERLYRICS FLUID KINETIC LYRICS VIEW
        ======================================================== */
     .lyrics-dock {
@@ -2365,8 +2679,70 @@
     </div>
   </div>
 
+  <!-- SL-1200MK2 Turntable Chassis Layer (Behind 3D CD) -->
+  <div class="turntable-deck" id="turntable-deck" aria-hidden="true">
+    <div class="turntable-badge"><span>AuriX</span> SL-1200MK2 // DIRECT DRIVE</div>
+    <div class="turntable-platter-well" id="turntable-platter-well">
+      <div class="turntable-platter-ring" id="turntable-platter-ring"></div>
+    </div>
+    <div class="turntable-strobe-tower">
+      <div class="turntable-strobe-led" id="turntable-strobe-led"></div>
+    </div>
+  </div>
+
   <!-- Three.js 3D Viewport -->
   <div id="webgl-canvas"></div>
+
+  <!-- SL-1200MK2 Tonearm Layer (Swings Over 3D CD) -->
+  <div class="turntable-tonearm-layer" id="turntable-tonearm-layer" aria-hidden="true">
+    <div class="turntable-arm-base">
+      <div class="turntable-arm-pivot" id="turntable-arm-pivot">
+        <svg class="turntable-arm-svg" viewBox="0 0 110 290" fill="none">
+          <!-- Counterweight -->
+          <rect x="34" y="4" width="28" height="22" rx="4" fill="#2c3038" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+          <rect x="39" y="26" width="18" height="6" rx="1" fill="#181a1f"/>
+          <!-- S-Shaped Brushed Chrome Tonearm Tube -->
+          <path d="M48 32 L48 118 C48 148, 28 166, 26 196 C25 215, 30 230, 34 244" stroke="url(#armMetal)" stroke-width="6.5" stroke-linecap="round"/>
+          <!-- Headshell & Cartridge -->
+          <g transform="translate(34, 244) rotate(14)">
+            <rect x="-7" y="-2" width="14" height="26" rx="3" fill="#181a1f" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
+            <line x1="7" y1="6" x2="14" y2="2" stroke="#d1d5db" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="0" cy="21" r="2.2" fill="#ff3b30"/>
+          </g>
+          <defs>
+            <linearGradient id="armMetal" x1="20" y1="30" x2="55" y2="245" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f3f4f6"/>
+              <stop offset="50%" stop-color="#9ca3af"/>
+              <stop offset="100%" stop-color="#e5e7eb"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- SL-1200MK2 Interactive Hardware Controls (Clickable Above Canvas) -->
+  <div class="turntable-controls-layer" id="turntable-controls-layer" aria-label="Turntable Hardware Controls">
+    <div class="turntable-hw-group">
+      <button class="tt-rpm-btn is-active" id="tt-rpm-33" title="33 RPM">
+        <span class="tt-rpm-led"></span>
+        <span>33</span>
+      </button>
+      <button class="tt-rpm-btn" id="tt-rpm-45" title="45 RPM">
+        <span class="tt-rpm-led"></span>
+        <span>45</span>
+      </button>
+    </div>
+    <div class="tt-pitch-wrap" title="Drag to adjust Pitch/Tempo (±8%), double-click to reset">
+      <div class="tt-pitch-label">Pitch</div>
+      <div class="tt-pitch-track" id="tt-pitch-track">
+        <div class="tt-pitch-slot"></div>
+        <div class="tt-pitch-center-mark"></div>
+        <div class="tt-pitch-thumb" id="tt-pitch-thumb"></div>
+      </div>
+      <div class="tt-pitch-val" id="tt-pitch-val">0.0%</div>
+    </div>
+  </div>
 
   <!-- Hidden HTML5 Audio Element -->
   <audio id="real-audio-player" preload="metadata"></audio>
@@ -2530,6 +2906,7 @@
   <script src="./js/interactions.js?v=8"></script>
   <script src="./js/add-song.js?v=8"></script>
   <script src="./js/yt-session.js?v=1"></script>
+  <script src="./js/turntable.js?v=1"></script>
   <script src="./js/main.js?v=8"></script>
 </body>
 </html>
