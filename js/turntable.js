@@ -23,12 +23,13 @@
     if (!deck || !armLayer || !ctrlLayer || !platterWell) return;
     if (typeof camera === 'undefined' || typeof THREE === 'undefined') return;
 
+    const stackDiscScale = (typeof window.getStackDiscScale === 'function') ? window.getStackDiscScale() : 0.62;
     const targetGalleryX = (typeof window.getStackGalleryX === 'function') ? window.getStackGalleryX() : -1.1;
-    const origY = (typeof window.getOrigGalleryY === 'function') ? window.getOrigGalleryY() : 0.04;
+    const targetGalleryY = (typeof window.getStackGalleryY === 'function') ? window.getStackGalleryY() : 0.04;
     const origScale = (typeof window.getOrigGalleryScale === 'function') ? window.getOrigGalleryScale() : 1.08;
 
-    const worldCenter = new THREE.Vector3(targetGalleryX, origY, 0.5 * origScale);
-    const worldEdge = new THREE.Vector3(targetGalleryX + STACK_DISC_SCALE * origScale, origY, 0.5 * origScale);
+    const worldCenter = new THREE.Vector3(targetGalleryX, targetGalleryY, 0.5 * origScale);
+    const worldEdge = new THREE.Vector3(targetGalleryX + stackDiscScale * origScale, targetGalleryY, 0.5 * origScale);
 
     camera.updateMatrixWorld();
     const ndcCenter = worldCenter.clone().project(camera);

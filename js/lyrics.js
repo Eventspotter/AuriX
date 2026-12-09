@@ -635,7 +635,7 @@
     const aspect = (window.innerWidth && window.innerHeight) ? (window.innerWidth / window.innerHeight) : 1.77;
     const halfWidth = 1.601 * aspect;
     if (window.innerWidth < 768) {
-      return -(halfWidth * 0.36);
+      return -0.05; // Centered horizontally in upper half on mobile portrait
     }
     if (window.innerWidth < 1200) {
       return -(halfWidth * 0.48);
@@ -646,6 +646,17 @@
     return -(halfWidth * 0.42);
   }
   window.getStackGalleryX = getStackGalleryX;
+
+  function getStackGalleryY() {
+    if (window.innerWidth < 768) return 0.56;
+    return getOrigGalleryY();
+  }
+  window.getStackGalleryY = getStackGalleryY;
+
+  function getStackDiscScale() {
+    return (window.innerWidth < 768) ? 0.42 : 0.62;
+  }
+  window.getStackDiscScale = getStackDiscScale;
 
   function getOrigGalleryY() {
     if (window.innerWidth < 768) return 0.08;
@@ -674,9 +685,9 @@
     const N = meshes.length;
     const activeIdx = getActiveIndex();
 
-    // 1. Shift galleryGroup to the left side using responsive focal center with exact matching Y & Scale
+    // 1. Shift galleryGroup to the left side (or top center on mobile)
     const targetGalleryX = getStackGalleryX();
-    const origY = getOrigGalleryY();
+    const targetGalleryY = getStackGalleryY();
     const origScale = getOrigGalleryScale();
 
     if (animate && typeof gsap !== 'undefined') {
@@ -686,7 +697,7 @@
 
       gsap.to(gallery.position, {
         x: targetGalleryX,
-        y: origY,
+        y: targetGalleryY,
         z: 0,
         duration: 0.9,
         ease: "power3.inOut"
@@ -721,7 +732,7 @@
         const targetX = 0;
         const targetY = 0;
         const targetZ = 0.5;
-        const targetScale = 0.62;
+        const targetScale = getStackDiscScale();
 
         ud.baseRotX = 0;
         ud.baseRotY = 0;
