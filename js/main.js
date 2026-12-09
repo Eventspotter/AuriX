@@ -22,8 +22,8 @@ function handleResize() {
       const targetRot = (typeof THREE !== 'undefined' && THREE.MathUtils) ? THREE.MathUtils.degToRad(-30) : -0.5235987755982988;
       galleryGroup.rotation.set(targetRot, targetRot, 0);
       if (window.innerWidth < 768) {
-        galleryGroup.position.set(0, -0.18, 0);
-        galleryGroup.scale.setScalar(0.72);
+        galleryGroup.position.set(0, -0.24, 0);
+        galleryGroup.scale.setScalar(0.68);
       } else if (window.innerWidth < 1024) {
         galleryGroup.position.set(0, 0.06, 0);
         galleryGroup.scale.setScalar(0.96);
